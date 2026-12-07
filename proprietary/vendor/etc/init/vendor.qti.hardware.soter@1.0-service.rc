@@ -5,4 +5,11 @@
 service soter-1-0 /vendor/bin/hw/vendor.qti.hardware.soter@1.0-service
     class hal
     user system
-    group system drmrpc 
+    group system drmrpc
+    disabled
+
+on property:persist.sys.xiaomi.pay.soter=1
+    start soter-1-0
+
+on property:persist.sys.xiaomi.pay.soter=0
+    stop soter-1-0

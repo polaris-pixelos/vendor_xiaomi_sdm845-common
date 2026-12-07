@@ -2,3 +2,10 @@ service vendor.mlipay-1-1 /vendor/bin/mlipayd@1.1
     class hal
     user system
     group system
+    disabled
+
+on property:persist.sys.xiaomi.pay.ifaa=1
+    start vendor.mlipay-1-1
+
+on property:persist.sys.xiaomi.pay.ifaa=0
+    stop vendor.mlipay-1-1
